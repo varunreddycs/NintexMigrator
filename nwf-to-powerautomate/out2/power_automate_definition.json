@@ -1,0 +1,159 @@
+{
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2019-05-01/workflowdefinition.json#",
+  "actions": {
+    "A001_Initialize_Status": {
+      "inputs": {
+        "placeholder": "TODO: Replace with tenant-specific action inputs",
+        "sourceParameters": {
+          "Type": "Set Variable",
+          "Value": "Pending",
+          "VariableName": "Status"
+        }
+      },
+      "metadata": {
+        "manualReviewRequired": false,
+        "mappingConfidence": 0.95,
+        "mappingNotes": "Translate to variable assignment in Flow compose/variables model.",
+        "scaffoldOnly": true,
+        "sourceNintexActionId": "1",
+        "sourceNintexActionName": "Initialize Status",
+        "sourceNintexActionType": "Set Variable"
+      },
+      "runAfter": {},
+      "type": "SetVariable"
+    },
+    "A002_Notify_Manager": {
+      "inputs": {
+        "placeholder": "TODO: Replace with tenant-specific action inputs",
+        "sourceParameters": {
+          "Body": "Please review onboarding request.",
+          "Subject": "Onboarding Request",
+          "To": "{WorkflowVariable:ManagerEmail}",
+          "Type": "Send Notification"
+        }
+      },
+      "metadata": {
+        "manualReviewRequired": true,
+        "mappingConfidence": 0.88,
+        "mappingNotes": "Recipient and connector references usually require tenant-specific setup.",
+        "scaffoldOnly": true,
+        "sourceNintexActionId": "2",
+        "sourceNintexActionName": "Notify Manager",
+        "sourceNintexActionType": "Send Notification"
+      },
+      "runAfter": {
+        "A001_Initialize_Status": [
+          "Succeeded"
+        ]
+      },
+      "type": "SendEmailV2"
+    },
+    "A003_Manager_Decision": {
+      "inputs": {
+        "placeholder": "TODO: Replace with tenant-specific action inputs",
+        "sourceParameters": {
+          "Type": "Run If"
+        }
+      },
+      "metadata": {
+        "manualReviewRequired": true,
+        "mappingConfidence": 0.9,
+        "mappingNotes": "Complex branch expressions should be manually validated.",
+        "scaffoldOnly": true,
+        "sourceNintexActionId": "3",
+        "sourceNintexActionName": "Manager Decision",
+        "sourceNintexActionType": "Run If"
+      },
+      "runAfter": {
+        "A002_Notify_Manager": [
+          "Succeeded"
+        ]
+      },
+      "type": "If"
+    },
+    "A004_Create_SP_Item": {
+      "inputs": {
+        "placeholder": "TODO: Replace with tenant-specific action inputs",
+        "sourceParameters": {
+          "FieldMapping": "{\"Title\":\"{ItemProperty:Title}\"}",
+          "ListName": "EmployeeOnboarding",
+          "Type": "Create Item"
+        }
+      },
+      "metadata": {
+        "manualReviewRequired": true,
+        "mappingConfidence": 0.85,
+        "mappingNotes": "List and site references must be manually configured.",
+        "scaffoldOnly": true,
+        "sourceNintexActionId": "3.1",
+        "sourceNintexActionName": "Create SP Item",
+        "sourceNintexActionType": "Create Item"
+      },
+      "runAfter": {
+        "A003_Manager_Decision": [
+          "Succeeded"
+        ]
+      },
+      "type": "SharePointCreateItem"
+    },
+    "A005_Pause_Workflow": {
+      "inputs": {
+        "placeholder": "TODO: Replace with tenant-specific action inputs",
+        "sourceParameters": {
+          "Duration": "PT24H",
+          "Type": "Pause"
+        }
+      },
+      "metadata": {
+        "manualReviewRequired": false,
+        "mappingConfidence": 0.95,
+        "mappingNotes": "Validate delay expression format.",
+        "scaffoldOnly": true,
+        "sourceNintexActionId": "3.2",
+        "sourceNintexActionName": "Pause Workflow",
+        "sourceNintexActionType": "Pause"
+      },
+      "runAfter": {
+        "A004_Create_SP_Item": [
+          "Succeeded"
+        ]
+      },
+      "type": "Delay"
+    }
+  },
+  "contentVersion": "1.0.0.0",
+  "outputs": {},
+  "parameters": {
+    "$connections": {
+      "defaultValue": {},
+      "type": "Object"
+    }
+  },
+  "triggers": {
+    "manual": {
+      "inputs": {
+        "schema": {}
+      },
+      "kind": "Http",
+      "type": "Request"
+    }
+  },
+  "x-connectionReferences": {
+    "shared_office365": {
+      "api": {
+        "id": "/providers/Microsoft.PowerApps/apis/shared_office365"
+      },
+      "connectionName": "TODO-connection-name"
+    },
+    "shared_sharepointonline": {
+      "api": {
+        "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+      },
+      "connectionName": "TODO-connection-name"
+    }
+  },
+  "x-migrationMetadata": {
+    "sourceWorkflowName": "Employee_Onboarding",
+    "warning": "Scaffold only. This definition is not guaranteed import-ready without manual remediation."
+  }
+}

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Workflow Name="Employee_Onboarding" Version="2.1">
+  <Description>Synthetic onboarding workflow for migration testing.</Description>
+  <Author>Contoso Workflow Team</Author>
+  <Variables>
+    <Variable Name="ManagerEmail" Type="String" Default="manager@contoso.com" Scope="Workflow" />
+    <Variable Name="IsApproved" Type="Boolean" Default="false" Scope="Workflow" />
+  </Variables>
+  <Constants>
+    <Constant Name="OnboardingList" Type="String" Default="EmployeeOnboarding" />
+  </Constants>
+  <Actions>
+    <Action Id="1" Name="Initialize Status" Type="Set Variable">
+      <VariableName>Status</VariableName>
+      <Value>Pending</Value>
+    </Action>
+    <Action Id="2" Name="Notify Manager" Type="Send Notification">
+      <To>{WorkflowVariable:ManagerEmail}</To>
+      <Subject>Onboarding Request</Subject>
+      <Body>Please review onboarding request.</Body>
+    </Action>
+    <Action Id="3" Name="Manager Decision" Type="Run If">
+      <Condition Operator="Equals" Left="{ItemProperty:Department}" Right="Engineering" />
+      <Then>
+        <Action Id="3.1" Name="Create SP Item" Type="Create Item">
+          <ListName>EmployeeOnboarding</ListName>
+          <FieldMapping>{"Title":"{ItemProperty:Title}"}</FieldMapping>
+        </Action>
+      </Then>
+      <Else>
+        <Action Id="3.2" Name="Pause Workflow" Type="Pause">
+          <Duration>PT24H</Duration>
+        </Action>
+      </Else>
+    </Action>
+    <Action Id="4" Name="Custom Provision" Type="FlexiTask">
+      <FormName>ProvisioningTaskForm</FormName>
+    </Action>
+  </Actions>
+</Workflow>

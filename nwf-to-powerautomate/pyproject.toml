@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nwf-to-powerautomate"
+version = "0.1.0"
+description = "Nintex Workflow (.nwf) to Power Automate scaffold migration toolkit"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "Migration Engineering Team" }
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

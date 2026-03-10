@@ -1,0 +1,124 @@
+{
+  "counts": {
+    "low_confidence_mappings": 0,
+    "supported_mappings": 5,
+    "total_parsed_actions": 7,
+    "unsupported_mappings": 2
+  },
+  "manual_remediation_notes": [
+    "Review unsupported actions and add explicit mappings where possible.",
+    "Validate all low-confidence mappings with business owners.",
+    "Replace scaffold placeholders with tenant-specific connection references and expressions."
+  ],
+  "readiness": {
+    "estimated_migration_readiness_percent": 71.43,
+    "method": "(supported/total)*100 - (low_confidence_count*2)"
+  },
+  "recommended_next_steps": [
+    "Confirm trigger model and target environment prerequisites.",
+    "Implement expression translation for Nintex-specific formulas.",
+    "Expand parser support for complex task forms and state-machine patterns."
+  ],
+  "supported_actions": [
+    {
+      "confidence": 0.95,
+      "manual_review_required": false,
+      "notes": "Translate to variable assignment in Flow compose/variables model.",
+      "order": 1,
+      "parameters": {
+        "Type": "Set Variable",
+        "Value": "Pending",
+        "VariableName": "Status"
+      },
+      "source_action_id": "1",
+      "source_action_name": "Initialize Status",
+      "source_action_type": "Set Variable",
+      "supported": true,
+      "target_action_type": "SetVariable"
+    },
+    {
+      "confidence": 0.88,
+      "manual_review_required": true,
+      "notes": "Recipient and connector references usually require tenant-specific setup.",
+      "order": 2,
+      "parameters": {
+        "Body": "Please review onboarding request.",
+        "Subject": "Onboarding Request",
+        "To": "{WorkflowVariable:ManagerEmail}",
+        "Type": "Send Notification"
+      },
+      "source_action_id": "2",
+      "source_action_name": "Notify Manager",
+      "source_action_type": "Send Notification",
+      "supported": true,
+      "target_action_type": "SendEmailV2"
+    },
+    {
+      "confidence": 0.9,
+      "manual_review_required": true,
+      "notes": "Complex branch expressions should be manually validated.",
+      "order": 3,
+      "parameters": {
+        "Type": "Run If"
+      },
+      "source_action_id": "3",
+      "source_action_name": "Manager Decision",
+      "source_action_type": "Run If",
+      "supported": true,
+      "target_action_type": "If"
+    },
+    {
+      "confidence": 0.85,
+      "manual_review_required": true,
+      "notes": "List and site references must be manually configured.",
+      "order": 4,
+      "parameters": {
+        "FieldMapping": "{\"Title\":\"{ItemProperty:Title}\"}",
+        "ListName": "EmployeeOnboarding",
+        "Type": "Create Item"
+      },
+      "source_action_id": "3.1",
+      "source_action_name": "Create SP Item",
+      "source_action_type": "Create Item",
+      "supported": true,
+      "target_action_type": "SharePointCreateItem"
+    },
+    {
+      "confidence": 0.95,
+      "manual_review_required": false,
+      "notes": "Validate delay expression format.",
+      "order": 5,
+      "parameters": {
+        "Duration": "PT24H",
+        "Type": "Pause"
+      },
+      "source_action_id": "3.2",
+      "source_action_name": "Pause Workflow",
+      "source_action_type": "Pause",
+      "supported": true,
+      "target_action_type": "Delay"
+    }
+  ],
+  "unsupported_items": [
+    {
+      "identifier": "4:Custom Provision",
+      "kind": "action",
+      "raw_xml": "<Action Id=\"4\" Name=\"Custom Provision\" Type=\"FlexiTask\">\n      <FormName>ProvisioningTaskForm</FormName>\n    </Action>\n  ",
+      "reason": "Unsupported action 'Custom Provision' (FlexiTask) encountered at order 6.",
+      "recommendation": "Add or refine entry in mapper/action_map.json and re-run."
+    },
+    {
+      "identifier": "Custom Provision",
+      "kind": "complex-construct",
+      "raw_xml": "<Action Id=\"4\" Name=\"Custom Provision\" Type=\"FlexiTask\">\n      <FormName>ProvisioningTaskForm</FormName>\n    </Action>\n  ",
+      "reason": "Unsupported complex Nintex construct detected: FlexiTask",
+      "recommendation": "Capture business behavior and re-implement using child flows and approvals."
+    }
+  ],
+  "warnings": [],
+  "workflow_summary": {
+    "description": "Synthetic onboarding workflow for migration testing.",
+    "source_file": "examples\\sample_workflow.nwf",
+    "workflow_name": "Employee_Onboarding"
+  }
+}

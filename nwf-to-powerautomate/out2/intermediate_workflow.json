@@ -1,0 +1,190 @@
+{
+  "actions": [
+    {
+      "action_id": "1",
+      "action_type": "Set Variable",
+      "assigned_users": [],
+      "branches": [],
+      "child_actions": [],
+      "conditions": [],
+      "email_recipients": [],
+      "name": "Initialize Status",
+      "parameters": {
+        "Type": "Set Variable",
+        "Value": "Pending",
+        "VariableName": "Status"
+      },
+      "raw_xml": "<Action Id=\"1\" Name=\"Initialize Status\" Type=\"Set Variable\">\n      <VariableName>Status</VariableName>\n      <Value>Pending</Value>\n    </Action>\n    ",
+      "source_path": "/Workflow/Action"
+    },
+    {
+      "action_id": "2",
+      "action_type": "Send Notification",
+      "assigned_users": [],
+      "branches": [],
+      "child_actions": [],
+      "conditions": [],
+      "email_recipients": [
+        "{WorkflowVariable:ManagerEmail}"
+      ],
+      "name": "Notify Manager",
+      "parameters": {
+        "Body": "Please review onboarding request.",
+        "Subject": "Onboarding Request",
+        "To": "{WorkflowVariable:ManagerEmail}",
+        "Type": "Send Notification"
+      },
+      "raw_xml": "<Action Id=\"2\" Name=\"Notify Manager\" Type=\"Send Notification\">\n      <To>{WorkflowVariable:ManagerEmail}</To>\n      <Subject>Onboarding Request</Subject>\n      <Body>Please review onboarding request.</Body>\n    </Action>\n    ",
+      "source_path": "/Workflow/Action"
+    },
+    {
+      "action_id": "3",
+      "action_type": "Run If",
+      "assigned_users": [],
+      "branches": [
+        {
+          "actions": [
+            {
+              "action_id": "3.1",
+              "action_type": "Create Item",
+              "assigned_users": [],
+              "branches": [],
+              "child_actions": [],
+              "conditions": [],
+              "email_recipients": [],
+              "name": "Create SP Item",
+              "parameters": {
+                "FieldMapping": "{\"Title\":\"{ItemProperty:Title}\"}",
+                "ListName": "EmployeeOnboarding",
+                "Type": "Create Item"
+              },
+              "raw_xml": "<Action Id=\"3.1\" Name=\"Create SP Item\" Type=\"Create Item\">\n          <ListName>EmployeeOnboarding</ListName>\n          <FieldMapping>{\"Title\":\"{ItemProperty:Title}\"}</FieldMapping>\n        </Action>\n      ",
+              "source_path": "/Workflow/Action/Action/Then"
+            }
+          ],
+          "branch_name": "Then"
+        },
+        {
+          "actions": [
+            {
+              "action_id": "3.2",
+              "action_type": "Pause",
+              "assigned_users": [],
+              "branches": [],
+              "child_actions": [],
+              "conditions": [],
+              "email_recipients": [],
+              "name": "Pause Workflow",
+              "parameters": {
+                "Duration": "PT24H",
+                "Type": "Pause"
+              },
+              "raw_xml": "<Action Id=\"3.2\" Name=\"Pause Workflow\" Type=\"Pause\">\n          <Duration>PT24H</Duration>\n        </Action>\n      ",
+              "source_path": "/Workflow/Action/Action/Else"
+            }
+          ],
+          "branch_name": "Else"
+        }
+      ],
+      "child_actions": [],
+      "conditions": [
+        {
+          "expression": null,
+          "left_value": "{ItemProperty:Department}",
+          "operator": "Equals",
+          "raw_xml": "<Condition Operator=\"Equals\" Left=\"{ItemProperty:Department}\" Right=\"Engineering\" />\n      ",
+          "right_value": "Engineering"
+        }
+      ],
+      "email_recipients": [],
+      "name": "Manager Decision",
+      "parameters": {
+        "Type": "Run If"
+      },
+      "raw_xml": "<Action Id=\"3\" Name=\"Manager Decision\" Type=\"Run If\">\n      <Condition Operator=\"Equals\" Left=\"{ItemProperty:Department}\" Right=\"Engineering\" />\n      <Then>\n        <Action Id=\"3.1\" Name=\"Create SP Item\" Type=\"Create Item\">\n          <ListName>EmployeeOnboarding</ListName>\n          <FieldMapping>{\"Title\":\"{ItemProperty:Title}\"}</FieldMapping>\n        </Action>\n      </Then>\n      <Else>\n        <Action Id=\"3.2\" Name=\"Pause Workflow\" Type=\"Pause\">\n          <Duration>PT24H</Duration>\n        </Action>\n      </Else>\n    </Action>\n    ",
+      "source_path": "/Workflow/Action"
+    },
+    {
+      "action_id": "4",
+      "action_type": "FlexiTask",
+      "assigned_users": [],
+      "branches": [],
+      "child_actions": [],
+      "conditions": [],
+      "email_recipients": [],
+      "name": "Custom Provision",
+      "parameters": {
+        "FormName": "ProvisioningTaskForm",
+        "Type": "FlexiTask"
+      },
+      "raw_xml": "<Action Id=\"4\" Name=\"Custom Provision\" Type=\"FlexiTask\">\n      <FormName>ProvisioningTaskForm</FormName>\n    </Action>\n  ",
+      "source_path": "/Workflow/Action"
+    }
+  ],
+  "constants": [
+    {
+      "default_value": "EmployeeOnboarding",
+      "name": "OnboardingList",
+      "raw_attributes": {
+        "Default": "EmployeeOnboarding",
+        "Name": "OnboardingList",
+        "Type": "String"
+      },
+      "scope": null,
+      "var_type": "String"
+    }
+  ],
+  "metadata": {
+    "author": "Contoso Workflow Team",
+    "description": "Synthetic onboarding workflow for migration testing.",
+    "root_attributes": {
+      "Name": "Employee_Onboarding",
+      "Version": "2.1"
+    },
+    "root_metadata": {
+      "Author": "Contoso Workflow Team",
+      "Description": "Synthetic onboarding workflow for migration testing.",
+      "Name": "Employee_Onboarding",
+      "Version": "2.1"
+    },
+    "source_file": "examples\\sample_workflow.nwf",
+    "version": null,
+    "workflow_name": "Employee_Onboarding"
+  },
+  "unsupported_items": [
+    {
+      "identifier": "Custom Provision",
+      "kind": "complex-construct",
+      "raw_xml": "<Action Id=\"4\" Name=\"Custom Provision\" Type=\"FlexiTask\">\n      <FormName>ProvisioningTaskForm</FormName>\n    </Action>\n  ",
+      "reason": "Unsupported complex Nintex construct detected: FlexiTask",
+      "recommendation": "Capture business behavior and re-implement using child flows and approvals."
+    }
+  ],
+  "variables": [
+    {
+      "default_value": "manager@contoso.com",
+      "name": "ManagerEmail",
+      "raw_attributes": {
+        "Default": "manager@contoso.com",
+        "Name": "ManagerEmail",
+        "Scope": "Workflow",
+        "Type": "String"
+      },
+      "scope": "Workflow",
+      "var_type": "String"
+    },
+    {
+      "default_value": "false",
+      "name": "IsApproved",
+      "raw_attributes": {
+        "Default": "false",
+        "Name": "IsApproved",
+        "Scope": "Workflow",
+        "Type": "Boolean"
+      },
+      "scope": "Workflow",
+      "var_type": "Boolean"
+    }
+  ],
+  "warnings": []
+}

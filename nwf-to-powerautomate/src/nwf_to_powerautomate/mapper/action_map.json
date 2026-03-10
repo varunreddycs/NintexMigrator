@@ -1,0 +1,108 @@
+[
+  {
+    "nintex_action": "Set Variable",
+    "target_action_type": "SetVariable",
+    "confidence": 0.95,
+    "manual_review_required": false,
+    "notes": "Translate to variable assignment in Flow compose/variables model."
+  },
+  {
+    "nintex_action": "Build String",
+    "target_action_type": "Compose",
+    "confidence": 0.92,
+    "manual_review_required": false,
+    "notes": "Map to Compose or Append to string variable depending on pattern."
+  },
+  {
+    "nintex_action": "Send Notification",
+    "target_action_type": "SendEmailV2",
+    "confidence": 0.88,
+    "manual_review_required": true,
+    "notes": "Recipient and connector references usually require tenant-specific setup."
+  },
+  {
+    "nintex_action": "Send Email",
+    "target_action_type": "SendEmailV2",
+    "confidence": 0.88,
+    "manual_review_required": true,
+    "notes": "Validate sender identity and connection references."
+  },
+  {
+    "nintex_action": "Create Item",
+    "target_action_type": "SharePointCreateItem",
+    "confidence": 0.85,
+    "manual_review_required": true,
+    "notes": "List and site references must be manually configured."
+  },
+  {
+    "nintex_action": "Update Item",
+    "target_action_type": "SharePointUpdateItem",
+    "confidence": 0.85,
+    "manual_review_required": true,
+    "notes": "Item id and field mapping can vary by environment."
+  },
+  {
+    "nintex_action": "Condition",
+    "target_action_type": "If",
+    "confidence": 0.90,
+    "manual_review_required": true,
+    "notes": "Expression syntax often needs manual translation."
+  },
+  {
+    "nintex_action": "Run If",
+    "target_action_type": "If",
+    "confidence": 0.90,
+    "manual_review_required": true,
+    "notes": "Complex branch expressions should be manually validated."
+  },
+  {
+    "nintex_action": "Query List",
+    "target_action_type": "SharePointGetItems",
+    "confidence": 0.80,
+    "manual_review_required": true,
+    "notes": "OData filters and paging should be tuned manually."
+  },
+  {
+    "nintex_action": "Log to History",
+    "target_action_type": "Compose",
+    "confidence": 0.70,
+    "manual_review_required": true,
+    "notes": "No direct equivalent; use Compose or custom logging sink.",
+    "recommendation": "Implement tenant-specific logging strategy."
+  },
+  {
+    "nintex_action": "Assign Task",
+    "target_action_type": "StartAndWaitForApproval",
+    "confidence": 0.65,
+    "manual_review_required": true,
+    "notes": "Task form parity is not guaranteed."
+  },
+  {
+    "nintex_action": "Pause",
+    "target_action_type": "Delay",
+    "confidence": 0.95,
+    "manual_review_required": false,
+    "notes": "Validate delay expression format."
+  },
+  {
+    "nintex_action": "Delay",
+    "target_action_type": "Delay",
+    "confidence": 0.95,
+    "manual_review_required": false,
+    "notes": "Validate delay expression format."
+  },
+  {
+    "nintex_action": "Web Request",
+    "target_action_type": "Http",
+    "confidence": 0.82,
+    "manual_review_required": true,
+    "notes": "Authentication and headers often require manual setup."
+  },
+  {
+    "nintex_action": "Call HTTP endpoint",
+    "target_action_type": "Http",
+    "confidence": 0.82,
+    "manual_review_required": true,
+    "notes": "Authentication and endpoint governance must be reviewed."
+  }
+]
